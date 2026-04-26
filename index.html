@@ -1,99 +1,673 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <!-- Google Tag Manager -->
-        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-M22B457');</script>
-        <!-- End Google Tag Manager -->
+<!DOCTYPE html><html lang="en" style="--accent: #c9a96e; --bg: #0f0905; --ff-display: 'Syne', sans-serif;"><head>
 
 
-        <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-1YQQY284X8"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Falcão — Frontend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=DM+Sans:wght@300;400;500&amp;family=DM+Mono:wght@300;400&amp;display=swap" rel="stylesheet">
 
-            gtag('config', 'G-1YQQY284X8');
-            </script>
+<style>
+  /* ── Tokens ── */
+  :root {
+    --bg: #0f0905;
+    --bg2: #180d06;
+    --surface: #221208;
+    --border: #3d1f0f;
+    --accent: #c9a96e;
+    --accent2: #e8c98a;
+    --text: #e8d5b0;
+    --muted: #8a6e52;
+    --cream: #f0e6d3;
+    --ff-display: 'Syne', sans-serif;
+    --ff-body: 'DM Sans', system-ui, sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
 
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <title>Ana Falcão</title>
-        <meta name="description" content="Personal website for software engineer Ana Falcão. Ana Falcão resides in Portugal and is currently working on cross-platform mobile applications.">
-        <meta name="author" content="SitePoint">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="canonical" href="https://anacnfalcao.github.io/">
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        <!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-        <link rel="manifest" href="/site.webmanifest">
-        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-        <meta name="msapplication-TileColor" content="#da532c">
-        <meta name="theme-color" content="#ffffff">
+  html { scroll-behavior: smooth; font-size: 16px; }
 
-        <link rel="stylesheet" href="main.css">
-        
-    </head>
-    <body>
-        <!-- Google Tag Manager (noscript) -->
-        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M22B457"
-            height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-            <!-- End Google Tag Manager (noscript) -->
-        <div class="scroll-container" id="scroll">
-            <section>
-                <div class="presentation">
-                    <div class="name">
-                        <h1>Ana Falcão</h1>
-                    </div>
-                    <div class="line"></div>
-                    <div class="short-description">
-                        <h2>Working on web and mobile apps.</h2>
-                        <h2>Senior Software Engineer based in Portugal</h2>
-                    </div>
-                    <div class="slow-show-up">
-                        <div class="scroll-down">↓</div>
-                    </div>
-                </div>
-            </section>
-            <section>
-                <div class="row">
-                    <div class="image-container">
-                        <img src="images/ana-falcao.jpg" alt="Ana Falcão" class="mee">
-                    </div>
-                    <div>
-                        <h2 class="about-me">About me</h2>
-                        <h3 class="about-me-description">
-                            I'm passionate about working on cross-platform mobile applications and providing users with clear and interactive experiences. I'm currently working at Tillster as a senior software engineer in frontend.
-                            <br><br>
-                            I believe that the key to success is communication and perseverance. 
-                            <br><br>
-                            I have a master's degree in Informatics Engineering and graduated top of my class at the University of Coimbra.
-                            <br><br>
-                            Outside of working hours, you can find me shooting and editing photographs, working on some side projects, and learning about the world.
-                        </h3>
-                        <br>
-                        <div class="social-container">
-                            <a href="https://www.linkedin.com/in/anacnfalcao/" class="social-button"><img src="images/linkedin.svg" alt="linkedin" class="linkedin" width="48" height="48"></a>
-                            <a href="https://github.com/anacnfalcao" class="social-button"><img src="images/github.svg" alt="github" class="github" width="48" height="48"></a>
-                            <a href="mailto:anacnfalcao@gmail.com" class="social-button"><img src="images/email.svg" alt="email" class="email" width="48" height="48"></a>
-                            <a href="https://drive.google.com/file/d/1JCRvYlnEHgGZXlrmqj5vploelxH_YrQe/view?usp=sharing" class="social-button social-photos">CV</a>
-                            <a href="https://500px.com/p/anacnfalcao?view=photos" class="social-button social-photos"><img src="images/photographs.svg" alt="500px" class="photos" width="48" height="48"></a>
-                        </div>
-                    </div>
-                </div>
-            </section>
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 60px;
+    mix-blend-mode: normal;
+  }
+  nav::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(15,9,5,0.9) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .nav-logo {
+    font-family: var(--ff-display);
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .nav-links { display: flex; gap: 40px; position: relative; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── Sections ── */
+  section { position: relative; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 60px 80px;
+    overflow: hidden;
+  }
+
+  .hero-noise {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+    top: -200px; right: -200px;
+    pointer-events: none;
+  }
+
+  .hero-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 58%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--border) 30%, var(--border) 70%, transparent);
+    opacity: 0.4;
+  }
+
+  .hero-label {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+    position: relative; z-index: 2;
+  }
+
+  .hero-name {
+    font-family: var(--ff-display);
+    font-size: clamp(4rem, 10vw, 10rem);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--cream);
+    position: relative; z-index: 2;
+    overflow: hidden;
+  }
+  .hero-name span {
+    display: block;
+    opacity: 0;
+    transform: translateY(80px);
+    animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hero-name span:nth-child(1) { animation-delay: 0.4s; }
+  .hero-name span:nth-child(2) { 
+    animation-delay: 0.55s;
+    color: var(--accent);
+  }
+
+  .hero-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 48px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-desc {
+    max-width: 380px;
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+  .hero-desc strong { color: var(--text); font-weight: 400; }
+
+  .hero-scroll {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .hero-scroll span {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s 2s infinite;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-left {}
+  .section-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .section-heading {
+    font-family: var(--ff-display);
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 32px;
+  }
+  .section-heading em { color: var(--accent); }
+
+  .about-text {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .about-text strong { color: var(--text); font-weight: 400; }
+
+  .about-right {}
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .skill-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    transition: background 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+  .skill-item:hover {
+    background: #2c1a0a;
+    border-color: var(--accent);
+  }
+  .skill-cat {
+    font-family: var(--ff-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .skill-list {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* Education block */
+  .edu-block {
+    margin-top: 40px;
+    padding: 28px;
+    border-left: 2px solid var(--accent);
+    background: var(--surface);
+  }
+  .edu-degree {
+    font-family: var(--ff-display);
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .edu-school {
+    font-size: 0.82rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .edu-detail { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── EXPERIENCE ── */
+  #experience {
+    padding: 120px 60px;
+    background: var(--bg2);
+  }
+  #experience .section-heading { margin-bottom: 70px; }
+
+  .exp-list { position: relative; }
+  .exp-list::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--border), transparent);
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+    padding: 40px 0 40px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 46px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--bg2);
+    border: 2px solid var(--accent);
+    transition: background 0.3s;
+  }
+  .exp-item:hover::before { background: var(--accent); }
+
+  .exp-meta {}
+  .exp-period {
+    font-family: var(--ff-mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 4px;
+  }
+  .exp-company {
+    font-family: var(--ff-display);
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .exp-location { font-size: 0.75rem; color: var(--muted); }
+
+  .exp-content {}
+  .exp-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--border);
+  }
+  .exp-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 16px;
+  }
+  .exp-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .exp-item:hover .exp-tag { border-color: var(--accent); color: var(--text); }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 120px 60px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center bottom, rgba(201,169,110,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-pre {
+    font-family: var(--ff-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+  .contact-heading {
+    font-family: var(--ff-display);
+    font-size: clamp(3rem, 7vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--cream);
+    position: relative; z-index: 1;
+    margin-bottom: 40px;
+  }
+  .contact-heading em { font-style: italic; color: var(--accent); display: block; }
+
+  .contact-links {
+    display: flex; justify-content: center; gap: 32px;
+    flex-wrap: wrap;
+    position: relative; z-index: 1;
+    margin-bottom: 80px;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 14px 28px;
+    border: 1px solid var(--border);
+    transition: color 0.3s, border-color 0.3s, background 0.3s;
+  }
+  .contact-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(201,169,110,0.05);
+  }
+  .contact-link svg { opacity: 0.6; transition: opacity 0.3s; }
+  .contact-link:hover svg { opacity: 1; }
+
+  footer {
+    padding: 24px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-sig {
+    font-family: var(--ff-display);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .footer-copy {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    color: var(--border);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── Reveal animations ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── Keyframes ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(80px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { gap: 20px; }
+    #hero { padding: 0 24px 60px; }
+    #about { grid-template-columns: 1fr; padding: 80px 24px; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    #experience { padding: 80px 24px; }
+    .exp-item { grid-template-columns: 1fr; gap: 12px; }
+    #contact { padding: 80px 24px 60px; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+<link id="gfont-Quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"></head>
+<body data-cc-id="cc-1" style="font-family: Quicksand;">
+
+<!-- Nav -->
+<nav>
+  <a href="#hero" class="nav-logo">AF</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-line"></div>
+
+  <p class="hero-label">Frontend Engineer — Portugal</p>
+  <h1 class="hero-name">
+    <span>Ana</span>
+    <span style="font-family: Syne">Falcão</span>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Building <strong>web &amp; mobile experiences</strong> that are clear, fast, and human.
+      Senior engineer with 8+ years across e-commerce, IoT and fleet management.
+    </p>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="about-left reveal visible">
+    <p class="section-tag">01 — About</p>
+    <h2 class="section-heading">Crafting<br>interfaces<br><em>that matter</em></h2>
+    <p class="about-text">
+      I'm a Senior Software Engineer specialising in frontend development, with a focus on
+      <strong>cross-platform applications</strong> that feel great on every device.
+    </p>
+    <p class="about-text">
+      I believe in clear communication, strong documentation, and building things that last.
+      Currently at <strong>Tillster</strong>, working on e-commerce applications for global clients.
+    </p>
+
+    <div class="edu-block reveal reveal-delay-2 visible">
+      <p class="edu-school">University of Coimbra · 2019</p>
+      <p class="edu-degree">Master in Informatics Engineering</p>
+      <p class="edu-detail">Specialisation in Software Engineering — A (ECTS scale)</p>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <div class="skills-grid">
+      <div class="skill-item reveal reveal-delay-1 visible">
+        <p class="skill-cat">Languages</p>
+        <p class="skill-list">JavaScript<br>TypeScript<br>HTML5 / CSS3<br>Python · Java</p>
+      </div>
+      <div class="skill-item reveal reveal-delay-2 visible">
+        <p class="skill-cat">Frameworks</p>
+        <p class="skill-list">React · Redux<br>React Native<br>Angular 2+<br>AngularJS</p>
+      </div>
+      <div class="skill-item reveal reveal-delay-3 visible">
+        <p class="skill-cat">Styling</p>
+        <p class="skill-list">CSS3 · SASS<br>Responsive design<br>Animation<br>Zeplin</p>
+      </div>
+      <div class="skill-item reveal reveal-delay-4 visible">
+        <p class="skill-cat">Tooling</p>
+        <p class="skill-list">Git · Jira<br>Android Studio · Xcode<br>InVision · Figma<br>Cursor · Claude · Chatgpt</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience">
+  <div class="reveal visible">
+    <p class="section-tag">02 — Experience</p>
+    <h2 class="section-heading">Where I've<br><em>done the work</em></h2>
+  </div>
+
+  <div class="exp-list">
+
+    <div class="exp-item reveal visible">
+      <div class="exp-meta">
+        <p class="exp-period">Jul 2020 — Present</p>
+        <p class="exp-company">Tillster</p>
+        <p class="exp-location">Remote, Portugal</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-title">Senior Software Engineer — Frontend</p>
+        <ul class="exp-bullets">
+          <li>Developed &amp; maintained web and mobile e-commerce apps for multiple global clients</li>
+          <li>Improved the framework through refactoring, documentation and unit tests</li>
+          <li>Onboarded and trained engineers on processes and technologies</li>
+          <li>Bridged communication between technical teams and stakeholders</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">ReactJS</span>
+          <span class="exp-tag">Redux</span>
+          <span class="exp-tag">AngularJS</span>
+          <span class="exp-tag">TypeScript</span>
+          <span class="exp-tag">SASS</span>
+          <span class="exp-tag">Cordova</span>
         </div>
-        <script type="text/javascript" src="script.js"></script>
-    </body>
-    <svg width="0" height="0">
-        <clipPath id="svgClip" clipPathUnits="objectBoundingBox">
-            <path d="M0.75815095,0.0579477769 C0.879893708,0.187288937 0.902165272,0.677587654 0.799370955,0.785996249 C0.627963035,0.966765889 0.26163708,0.91434951 0.111342491,0.755791573 C-0.0332137967,0.603287436 -0.035795248,0.382887577 0.0965066612,0.173955315 C0.200239457,0.0101396315 0.648923894,-0.0580965318 0.75815095,0.0579477769 Z"></path>
-        </clipPath>
-    </svg>
-</html>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-1 visible">
+      <div class="exp-meta">
+        <p class="exp-period">Jan 2019 — Jul 2020</p>
+        <p class="exp-company">Ubiwhere</p>
+        <p class="exp-location">Coimbra, Portugal</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-title">Software Developer</p>
+        <ul class="exp-bullets">
+          <li>Built iOS and Android IoT and fleet management apps using cross-platform tech</li>
+          <li>Participated in product and interface design decisions</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">React Native</span>
+          <span class="exp-tag">InVision</span>
+          <span class="exp-tag">Jira</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-2 visible">
+      <div class="exp-meta">
+        <p class="exp-period">2016 — 2018</p>
+        <p class="exp-company">Summer Internships</p>
+        <p class="exp-location">Portugal</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-title">Summer Intern — Accenture, Ubiwhere &amp; iClio</p>
+        <ul class="exp-bullets">
+          <li><strong>Accenture</strong> (2018) — Designed an algorithm to solve a real-world Vehicle Routing Problem optimisation</li>
+          <li><strong>Ubiwhere</strong> (2017) — Designed and built a web dashboard for real-time city sensor data, with KPIs, maps and charts</li>
+          <li><strong>iClio</strong> (2016) — Initial development of Android app Maluco Beleza with facial expression analysis</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Python</span>
+          <span class="exp-tag">Angular 2+</span>
+          <span class="exp-tag">HTML5</span>
+          <span class="exp-tag">CSS3</span>
+          <span class="exp-tag">Java</span>
+          <span class="exp-tag">Android Studio</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <p class="contact-pre reveal visible">03 — Let's connect</p>
+  <h2 class="contact-heading reveal reveal-delay-1 visible">
+    Say<br><em>hello.</em>
+  </h2>
+  <div class="contact-links reveal reveal-delay-2 visible">
+    <a class="contact-link" href="/cdn-cgi/l/email-protection#fa9b949b99949c9b96999b95ba9d979b9396d4999597">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+      Email
+    </a>
+    <a class="contact-link" href="https://github.com/anacnfalcao" target="_blank">
+      <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+      GitHub
+    </a>
+    <a class="contact-link" href="https://linkedin.com/in/anacnfalcao" target="_blank">
+      <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
+      LinkedIn
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-sig">Ana Falcão</span>
+  <span class="footer-copy">© 2026 — Built with craft</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // ── Scroll reveal ──
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+
+</body></html>
