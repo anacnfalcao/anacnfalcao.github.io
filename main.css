@@ -293,8 +293,24 @@ img { display: block; max-width: 100%; }
 .room[data-active="plant"] [data-for="plant"],
 .room[data-active="phone"] [data-for="phone"],
 .room[data-active="painting"] [data-for="painting"],
-.room[data-active="dog"] [data-for="dog"] {
+.room[data-active="dog"] [data-for="dog"],
+.room[data-active="bug"] [data-for="bug"] {
   opacity: 1;
+}
+
+@keyframes bugCrawl {
+  0%, 100% { transform: rotate(18deg) translate(0, 0); }
+  50% { transform: rotate(6deg) translate(-0.18cqw, -0.1cqw); }
+}
+.spot-bug {
+  animation: bugCrawl 2.8s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+.spot-bug:hover,
+.spot-bug:focus-visible,
+.room[data-active="bug"] .spot-bug {
+  animation-play-state: paused;
+  transform: rotate(12deg) scale(1.2);
 }
 
 .room-cue {
@@ -461,6 +477,12 @@ img { display: block; max-width: 100%; }
   .room-cue-hover { display: none; }
   .room-cue-tap { display: block; }
   .room-cue { white-space: normal; text-align: center; max-width: 70%; }
+  .room-scroll {
+    overflow: hidden;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: auto;
+    overscroll-behavior-x: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

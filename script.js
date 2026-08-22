@@ -1,4 +1,4 @@
-const spots = ['computer', 'phone', 'dog', 'books', 'painting', 'window', 'plant', 'mug'];
+const spots = ['computer', 'phone', 'dog', 'books', 'painting', 'window', 'plant', 'mug', 'bug'];
 const room = document.querySelector('.room');
 const scrollEl = document.querySelector('[data-room-scroll]');
 const header = document.querySelector('.site-header');
@@ -26,6 +26,7 @@ function centre() {
 }
 
 function follow(key) {
+  if (window.innerWidth < 760) return;
   if (!scrollEl || scrollEl.scrollWidth <= scrollEl.clientWidth + 4) return;
   const el = scrollEl.querySelector('[data-spot="' + key + '"]');
   if (!el) return;
