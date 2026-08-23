@@ -427,7 +427,7 @@ img { display: block; max-width: 100%; }
 .footer-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: clamp(16px, 2vw, 28px);
   margin-top: clamp(26px, 3.4vw, 46px);
@@ -436,7 +436,7 @@ img { display: block; max-width: 100%; }
 }
 .footer-note {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 14px;
 }
 .footer-note img {
@@ -445,7 +445,7 @@ img { display: block; max-width: 100%; }
   flex: none;
 }
 .footer-note span {
-  max-width: 24ch;
+  max-width: 36ch;
   line-height: 1.45;
   color: rgba(245, 234, 216, .82);
   text-wrap: pretty;
