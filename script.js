@@ -4,6 +4,7 @@ const room = document.querySelector('.room');
 const scrollEl = document.querySelector('[data-room-scroll]');
 const header = document.querySelector('.site-header');
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const noHover = window.matchMedia && !window.matchMedia('(hover: hover)').matches;
 
 let timer = null;
 let index = -1;
@@ -44,30 +45,40 @@ function centre() {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(apply);
 }
 
-// Horizontal extent of an object together with its caption, in the scroller's
-// own coordinates.
-function bounds(key) {
+// The box around an object together with its caption, in viewport coordinates.
+// Objects that the current layout leaves out (phones show half the room) have none.
+function extent(key) {
   if (!scrollEl) return null;
-  let left = Infinity;
-  let right = -Infinity;
+  const spot = scrollEl.querySelector('[data-spot="' + key + '"]');
+  if (!spot || !spot.getClientRects().length) return null;
+  const box = { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity };
   scrollEl.querySelectorAll('[data-spot="' + key + '"], .hint[data-for="' + key + '"]').forEach((el) => {
     const r = el.getBoundingClientRect();
-    left = Math.min(left, r.left);
-    right = Math.max(right, r.right);
+    box.left = Math.min(box.left, r.left);
+    box.right = Math.max(box.right, r.right);
+    box.top = Math.min(box.top, r.top);
+    box.bottom = Math.max(box.bottom, r.bottom);
   });
-  if (left === Infinity) return null;
-  const offset = scrollEl.scrollLeft - scrollEl.getBoundingClientRect().left;
-  return { left: left + offset, right: right + offset };
+  return box.left === Infinity ? null : box;
 }
 
+// The same box horizontally, in the scroller's own coordinates.
+function bounds(key) {
+  const box = extent(key);
+  if (!box) return null;
+  const offset = scrollEl.scrollLeft - scrollEl.getBoundingClientRect().left;
+  return { left: box.left + offset, right: box.right + offset };
+}
+
+// True when most of an object and its caption is on screen, both across the
+// room (it may be panned) and down the page (it may be scrolled).
 function inView(key) {
-  if (!canPan()) return true;
-  const b = bounds(key);
-  if (!b) return false;
-  const viewLeft = scrollEl.scrollLeft;
-  const viewRight = viewLeft + scrollEl.clientWidth;
-  const shown = Math.min(b.right, viewRight) - Math.max(b.left, viewLeft);
-  return shown >= (b.right - b.left) * 0.8;
+  const box = extent(key);
+  if (!box) return false;
+  const view = scrollEl.getBoundingClientRect();
+  const across = Math.min(box.right, view.right, window.innerWidth) - Math.max(box.left, view.left, 0);
+  const down = Math.min(box.bottom, view.bottom, window.innerHeight) - Math.max(box.top, view.top, 0);
+  return across >= (box.right - box.left) * 0.8 && down >= (box.bottom - box.top) * 0.8;
 }
 
 // Pans just far enough to bring an object and its caption fully on screen.
@@ -134,18 +145,26 @@ function updateHeader() {
   if (header) header.classList.toggle('is-on', window.scrollY > 76);
 }
 
-// Once the visitor pans the room, drop the swipe hint and, if the captioned
-// object has left the screen, move the cycle on without waiting for the next tick.
+// When the room is panned or the page is scrolled, keep the caption on an
+// object that is still on screen instead of waiting for the next tick. If the
+// visitor had tapped an object and it has since left the screen, the cycle
+// picks up again.
 let settle = null;
+function viewChanged() {
+  if (!noHover || !room) return;
+  clearTimeout(settle);
+  settle = setTimeout(() => {
+    const active = room.dataset.active;
+    if (active && inView(active)) return;
+    if (timer) tick();
+    else if (active) startCycle();
+  }, 160);
+}
+
 if (scrollEl && hero) {
   scrollEl.addEventListener('scroll', () => {
     if (canPan() && Math.abs(scrollEl.scrollLeft - centreLeft()) > 48) hero.classList.add('has-panned');
-    if (!timer) return;
-    clearTimeout(settle);
-    settle = setTimeout(() => {
-      const active = room && room.dataset.active;
-      if (timer && active && !inView(active)) tick();
-    }, 160);
+    viewChanged();
   }, { passive: true });
 }
 
@@ -159,7 +178,10 @@ window.addEventListener('resize', () => {
   centre();
 });
 
-window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('scroll', () => {
+  updateHeader();
+  viewChanged();
+}, { passive: true });
 updateHeader();
 centre();
 
@@ -172,7 +194,6 @@ if (scrollEl && room && 'IntersectionObserver' in window) {
 }
 
 // Starts after the room has settled in its centred position.
-const noHover = window.matchMedia && !window.matchMedia('(hover: hover)').matches;
 if (noHover) setTimeout(startCycle, 600);
 
 // The address is stored encoded so it is not sitting in the markup as plain text.
