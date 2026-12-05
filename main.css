@@ -22,6 +22,7 @@
   --color-accent-400: #f6a06b;
   --color-accent-500: #d67f48;
   --color-accent-600: #b2622d;
+  --color-accent-650: #9e5122;
   --color-accent-700: #8c491a;
   --color-accent-800: #643312;
   --color-accent-900: #402310;
@@ -85,9 +86,30 @@ a { color: var(--color-accent); text-underline-offset: 3px; }
 a:not(.btn):hover { color: var(--color-accent-700); }
 img { display: block; max-width: 100%; }
 
+/* Lists that are styled as something else keep their list semantics via role="list". */
+:where(ul[role="list"]) { list-style: none; margin: 0; padding: 0; }
+
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 ::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform .2s ease;
+}
+.skip-link:focus { transform: translateY(0); outline-color: var(--color-accent-200); }
+a.skip-link:hover { color: var(--color-bg); }
 
 .btn {
   display: inline-flex;
@@ -107,9 +129,9 @@ img { display: block; max-width: 100%; }
   border-radius: 999px;
 }
 .btn svg { display: block; }
-.btn-primary { background: var(--color-accent); color: var(--color-bg); }
+.btn-primary { background: var(--color-accent-650); color: var(--color-bg); }
 .btn-primary:hover {
-  background: var(--color-accent-600);
+  background: var(--color-accent-700);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -126,20 +148,25 @@ img { display: block; max-width: 100%; }
 .tag {
   display: inline-flex;
   align-items: center;
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1.45;
   letter-spacing: 0.02em;
   padding: 3px 10px;
   border-radius: 999px;
 }
 .tag-outline {
-  border: 1px solid var(--color-accent);
-  color: var(--color-accent);
-  transition: border-color .2s ease, color .2s ease, background .2s ease;
+  border: 1px solid color-mix(in srgb, var(--color-accent-700) 55%, transparent);
+  color: var(--color-accent-700);
+  transition: border-color .2s ease, background .2s ease;
 }
 .tag-outline:hover {
   border-color: var(--color-accent-700);
-  color: var(--color-accent-700);
   background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
 }
 
 @keyframes twinkle { 0%, 100% { opacity: .18 } 50% { opacity: 1 } }
@@ -168,6 +195,7 @@ img { display: block; max-width: 100%; }
   overflow-x: hidden;
 }
 
+/* The sticky header is hidden until the page scrolls; visibility keeps it out of the tab order too. */
 .site-header {
   position: fixed;
   left: 0;
@@ -183,14 +211,17 @@ img { display: block; max-width: 100%; }
   border-bottom: 1px solid var(--color-divider);
   box-shadow: var(--shadow-sm);
   opacity: 0;
+  visibility: hidden;
   transform: translateY(-100%);
   pointer-events: none;
-  transition: opacity .32s ease, transform .32s ease;
+  transition: opacity .32s ease, transform .32s ease, visibility 0s linear .32s;
 }
 .site-header.is-on {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
   pointer-events: auto;
+  transition-delay: 0s;
 }
 
 .brand {
@@ -226,6 +257,9 @@ img { display: block; max-width: 100%; }
   text-underline-offset: 7px;
 }
 
+.hero { position: relative; }
+.hero :focus-visible { outline-color: var(--color-accent-200); }
+
 .hero-nav {
   position: absolute;
   left: 0;
@@ -249,6 +283,7 @@ img { display: block; max-width: 100%; }
   text-underline-offset: 7px;
 }
 
+/* On screens narrower than the room, the room pans sideways inside this scroller. */
 .room-scroll {
   display: flex;
   align-items: center;
@@ -273,6 +308,9 @@ img { display: block; max-width: 100%; }
   background: #5c4232;
   user-select: none;
 }
+/* Set by script.js while the hero is scrolled out of view. */
+.room.is-paused,
+.room.is-paused * { animation-play-state: paused !important; }
 
 .spot-lift { transition: transform .3s ease; }
 .spot-lift:hover,
@@ -283,6 +321,13 @@ img { display: block; max-width: 100%; }
 .spot-phone:hover,
 .spot-phone:focus-visible { transform: rotate(7deg) translateY(-0.6cqw); }
 
+.hint {
+  position: absolute;
+  z-index: 20;
+  font-family: var(--font-display);
+  line-height: 1.3;
+  color: var(--color-accent-200);
+}
 .hint,
 .hint-line {
   opacity: 0;
@@ -332,16 +377,47 @@ img { display: block; max-width: 100%; }
   transition: opacity .35s ease;
 }
 .room[data-active] .room-cue { opacity: 0; animation: none; }
-.room-cue-tap { display: none; }
 
 @keyframes cuePulse {
   0%, 100% { opacity: .72; transform: translateX(-50%) translateY(0); }
   50% { opacity: 1; transform: translateX(-50%) translateY(-0.35cqw); }
 }
 
+/* Shown by script.js when the room is wider than the screen, until the visitor pans it. */
+.room-swipe {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 31;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(34, 19, 10, .68);
+  color: var(--color-accent-200);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+.room-swipe svg { display: block; animation: swipeNudge 1.8s ease-in-out infinite; }
+.room-swipe svg:last-child { animation-name: swipeNudgeBack; }
+.hero.is-pannable .room-swipe { display: inline-flex; }
+.hero.has-panned .room-swipe { opacity: 0; }
+
+@keyframes swipeNudge { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(-3px) } }
+@keyframes swipeNudgeBack { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(3px) } }
+
 .kicker {
+  margin: 0;
+  font-family: var(--font-body);
   font-size: 13px;
   font-weight: 700;
+  line-height: 1.55;
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--color-accent-700);
@@ -354,6 +430,19 @@ img { display: block; max-width: 100%; }
 }
 .section-experience { padding-top: clamp(70px, 12vw, 120px); }
 
+.section-title {
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -.015em;
+  margin: 16px 0 0;
+}
+.section-title-lg {
+  font-size: clamp(40px, 5.4vw, 62px);
+  line-height: 1.02;
+  margin-top: 14px;
+}
+.accent { color: var(--color-accent); }
+
 .body-copy {
   margin: 0;
   max-width: 56ch;
@@ -361,6 +450,67 @@ img { display: block; max-width: 100%; }
   line-height: 1.6;
   color: color-mix(in srgb, var(--color-text) 82%, transparent);
   text-wrap: pretty;
+}
+
+.about-intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: flex-start;
+}
+.about-intro-head { flex: 1 1 380px; min-width: 0; }
+.about-intro-body { flex: 1 1 440px; min-width: 0; padding-top: 6px; }
+.about-intro-body .body-copy + .body-copy { margin-top: 22px; }
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(30px, 3vw, 44px) clamp(34px, 5vw, 72px);
+  margin-top: clamp(48px, 7vw, 78px);
+  padding: clamp(26px, 3.4vw, 38px);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: var(--color-neutral-100);
+}
+.skills-group {
+  min-width: 0;
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+.skills-group-core { flex: 1 1 340px; gap: 22px; }
+.skills-group-also { flex: 0 1 220px; }
+.skills-group-focus { flex: 1 1 260px; }
+.skills-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(16px, 2.4vw, 30px);
+}
+.skill {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.skill-label {
+  font-size: 13.5px;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+  white-space: nowrap;
+}
+.react-mark { color: rgb(8, 126, 164); }
+.also-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 15.5px;
+  color: color-mix(in srgb, var(--color-text) 74%, transparent);
 }
 
 .skill-icon {
@@ -383,6 +533,123 @@ img { display: block; max-width: 100%; }
 .skill-icon-fill img {
   width: 48px;
   height: 48px;
+}
+
+.timeline {
+  margin-top: 58px;
+  padding-left: 34px;
+  border-left: 1px solid var(--color-divider);
+}
+.timeline-heading { margin-top: clamp(26px, 4vw, 44px); }
+.timeline-heading + .timeline { margin-top: 30px; }
+.timeline-item {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 46px 0;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -40px;
+  top: 52px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 5px var(--color-bg);
+}
+.timeline-item:first-child { padding-top: 4px; }
+.timeline-item:first-child::before { top: 10px; }
+.timeline-meta { flex: 0 1 200px; min-width: 0; }
+.timeline-date {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--color-accent-700);
+}
+.timeline-org {
+  margin: 10px 0 0;
+  font-size: 25px;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+.timeline-place {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+.timeline-body { flex: 1 1 380px; min-width: 0; }
+.timeline-role {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
+}
+.timeline-points {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 16.5px;
+  line-height: 1.5;
+}
+.timeline-points li {
+  display: flex;
+  gap: 12px;
+  text-wrap: pretty;
+}
+.timeline-points li::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 2px;
+  margin-top: .76em;
+  border-radius: 1px;
+  background: var(--color-accent);
+}
+.timeline-tags { gap: 8px; margin-top: 22px; }
+
+/* Sits above the footer so the plants can overlap its top edge. */
+.contact {
+  position: relative;
+  z-index: 1;
+  container-type: inline-size;
+  padding: clamp(60px, 10vw, 110px) 0 0;
+}
+.contact-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: max(380px, 36cqw);
+}
+.contact-body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 360px;
+  min-width: 0;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0 clamp(0px, 1vw, 12px) clamp(36px, 6cqw, 96px);
+  text-align: center;
+}
+.contact-lede {
+  max-width: 44ch;
+  margin: 20px auto 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  text-wrap: pretty;
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
 }
 
 .contact-btn {
@@ -477,15 +744,11 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 759px) {
   .contact-plant { display: none; }
-  .room-cue-hover { display: none; }
-  .room-cue-tap { display: block; }
-  .room-cue { white-space: normal; text-align: center; max-width: 70%; }
-  .room-scroll {
-    overflow: hidden;
-    touch-action: pan-y;
-    -webkit-overflow-scrolling: auto;
-    overscroll-behavior-x: none;
-  }
+}
+
+/* Touch screens have no hover, so the room cycles through its captions instead. */
+@media (hover: none) {
+  .room-cue { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

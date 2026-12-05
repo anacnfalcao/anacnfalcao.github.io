@@ -11,10 +11,14 @@
   <meta property="og:url" content="https://anacnfalcao.github.io/">
   <meta property="og:title" content="Ana Falcão - Frontend Engineer">
   <meta property="og:description" content="Senior Software Engineer specialising in frontend and cross-platform apps. Building web and mobile experiences that are clear, fast, and human.">
-  <meta property="og:image" content="https://anacnfalcao.github.io/images/ana-falcao.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://anacnfalcao.github.io/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustration of a cosy room with a desk, a plant and a dog asleep on the bed, with the name Ana Falcão on the wall.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ana Falcão - Frontend Engineer">
   <meta name="twitter:description" content="Senior Software Engineer specialising in frontend and cross-platform apps.">
+  <meta name="twitter:image" content="https://anacnfalcao.github.io/images/og-image.jpg">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
@@ -31,7 +35,6 @@
     "jobTitle": "Senior Software Engineer",
     "description": "Frontend engineer specialising in cross-platform web and mobile applications.",
     "url": "https://anacnfalcao.github.io/",
-    "image": "https://anacnfalcao.github.io/images/ana-falcao.jpg",
     "address": { "@type": "PostalAddress", "addressLocality": "Coimbra", "addressCountry": "PT" },
     "sameAs": [
       "https://github.com/anacnfalcao",
@@ -41,6 +44,7 @@
   </script>
 </head>
 <body>
+<a class="skip-link" href="#about">Skip to content</a>
 <div class="page" id="top">
 
   <header class="site-header">
@@ -52,7 +56,8 @@
     </nav>
   </header>
 
-  <div style="position: relative">
+  <main id="main">
+  <div class="hero">
     <div class="hero-nav">
       <a href="#top" class="brand">Ana Falcão</a>
       <nav class="nav-links" aria-label="Hero">
@@ -119,7 +124,7 @@
           <rect x="0" y="0" width="1600" height="900" fill="url(#roomVignette)"></rect>
         </svg>
 
-        <div role="button" tabindex="0" data-spot="window" aria-label="Window" style="position: absolute; left: 4.2%; top: 10.5%; width: 16cqw; height: 27.5%; cursor: pointer; z-index: 4">
+        <div role="button" tabindex="0" data-spot="window" aria-describedby="hint-window" aria-label="Window" style="position: absolute; left: 4.2%; top: 10.5%; width: 16cqw; height: 27.5%; cursor: pointer; z-index: 4">
           <svg viewBox="0 0 256 247.5" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
             <defs>
               <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
@@ -213,7 +218,7 @@
           </svg>
         </div>
 
-        <div role="button" tabindex="0" data-spot="painting" aria-label="Painting of a city" class="spot-lift" style="position: absolute; left: 77.8%; top: 15.6%; width: 18cqw; height: 24.7%; cursor: pointer; z-index: 4">
+        <div role="button" tabindex="0" data-spot="painting" aria-describedby="hint-painting" aria-label="Painting of a city" class="spot-lift" style="position: absolute; left: 77.8%; top: 15.6%; width: 18cqw; height: 24.7%; cursor: pointer; z-index: 4">
           <svg viewBox="0 0 288 222.3" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
             <rect x="6" y="8" width="288" height="222.3" rx="6" fill="#22130a" opacity=".3"/>
             <rect width="288" height="222.3" rx="6" fill="#f1e9dc"/>
@@ -311,7 +316,7 @@
           </svg>
         </div>
 
-        <div role="button" tabindex="0" data-spot="computer" aria-label="Computer" class="spot-lift" style="position: absolute; left: 7.1%; top: 40.9%; width: 13cqw; height: 18%; cursor: pointer; z-index: 5">
+        <div role="button" tabindex="0" data-spot="computer" aria-describedby="hint-computer" aria-label="Computer" class="spot-lift" style="position: absolute; left: 7.1%; top: 40.9%; width: 13cqw; height: 18%; cursor: pointer; z-index: 5">
           <svg viewBox="0 0 208 162" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
             <defs><clipPath id="screenClip"><rect x="11" y="11" width="186" height="98" rx="6"/></clipPath></defs>
             <path d="M 90 128 H 118 L 123 152 H 85 Z" fill="#cfc4b1"/>
@@ -359,7 +364,7 @@
           </svg>
         </div>
 
-        <div role="button" tabindex="0" data-spot="mug" aria-label="Coffee mug" style="position: absolute; left: 26.2%; top: 53.4%; width: 3.4cqw; height: 5.4%; cursor: pointer; z-index: 6">
+        <div role="button" tabindex="0" data-spot="mug" aria-describedby="hint-mug" aria-label="Coffee mug" style="position: absolute; left: 26.2%; top: 53.4%; width: 3.4cqw; height: 5.4%; cursor: pointer; z-index: 6">
           <svg viewBox="0 0 54.4 48.6" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
             <path d="M 10 -2 c -5 -5 5 -9 0 -14 c -5 -5 5 -9 0 -14" fill="none" stroke="#fff2eb" stroke-width="3" stroke-linecap="round" style="animation: steamRise 3.6s ease-out 0s infinite; transform-box: fill-box; transform-origin: 50% 100%; opacity: 0"/>
             <path d="M 21 -4 c 5 -5 -5 -9 0 -14 c 5 -5 -5 -9 0 -14" fill="none" stroke="#fff2eb" stroke-width="3" stroke-linecap="round" style="animation: steamRise 3.6s ease-out 1.2s infinite; transform-box: fill-box; transform-origin: 50% 100%; opacity: 0"/>
@@ -374,7 +379,7 @@
           </svg>
         </div>
 
-        <div role="button" tabindex="0" data-spot="books" aria-label="Stack of books" class="spot-lift spot-books" style="position: absolute; left: 31.5%; top: 68.5%; width: 10cqw; height: 13%; cursor: pointer; z-index: 5">
+        <div role="button" tabindex="0" data-spot="books" aria-describedby="hint-books" aria-label="Stack of books" class="spot-lift spot-books" style="position: absolute; left: 31.5%; top: 68.5%; width: 10cqw; height: 13%; cursor: pointer; z-index: 5">
           <svg viewBox="0 0 160 117" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
             <g transform="rotate(0 80.0 103.5)">
               <path d="M 11.5 93 H 156 V 120 H 11.5 a 4.5 4.5 0 0 1 -4.5 -4.5 V 97.5 a 4.5 4.5 0 0 1 4.5 -4.5 Z" fill="#22130a" opacity=".22"/>
@@ -424,7 +429,7 @@
           </svg>
         </div>
 
-        <div role="button" tabindex="0" data-spot="plant" aria-label="Plant" style="position: absolute; left: 44%; top: 53%; width: 7.6cqw; height: 30%; cursor: pointer; z-index: 5; transform: scale(.78); transform-origin: bottom center">
+        <div role="button" tabindex="0" data-spot="plant" aria-describedby="hint-plant" aria-label="Plant" style="position: absolute; left: 44%; top: 53%; width: 7.6cqw; height: 30%; cursor: pointer; z-index: 5; transform: scale(.78); transform-origin: bottom center">
           <svg viewBox="0 0 400 400" style="position: absolute; left: -3.8cqw; bottom: 3.7cqw; width: 14cqw; height: 14cqw; overflow: visible; pointer-events: none">
             <g transform="translate(200 322) rotate(-3)">
               <g style="animation: sway 6.2s ease-in-out 0s infinite; transform-box: fill-box; transform-origin: 50% 100%">
@@ -557,7 +562,7 @@
           </svg>
         </div>
 
-        <div role="button" tabindex="0" data-spot="phone" aria-label="Mobile phone" class="spot-phone" style="position: absolute; left: 67%; top: 55.4%; width: 3.6cqw; height: 9.8%; cursor: pointer; z-index: 7">
+        <div role="button" tabindex="0" data-spot="phone" aria-describedby="hint-phone" aria-label="Mobile phone" class="spot-phone" style="position: absolute; left: 67%; top: 55.4%; width: 3.6cqw; height: 9.8%; cursor: pointer; z-index: 7">
           <svg viewBox="0 0 57.6 88.2" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
             <defs><clipPath id="phoneScreen"><rect x="3.6" y="3.6" width="50.4" height="81" rx="8"/></clipPath></defs>
             <rect x="2.5" y="3" width="57.6" height="88.2" rx="11.5" fill="#22130a" opacity=".3"/>
@@ -585,7 +590,7 @@
           </svg>
         </div>
 
-        <div role="button" tabindex="0" data-spot="dog" aria-label="Bed with Mocha the dog" style="position: absolute; left: 71.5%; top: 51%; width: 27cqw; height: 34%; cursor: pointer; z-index: 6">
+        <div role="button" tabindex="0" data-spot="dog" aria-describedby="hint-dog" aria-label="Bed with Mocha the dog" style="position: absolute; left: 71.5%; top: 51%; width: 27cqw; height: 34%; cursor: pointer; z-index: 6">
           <svg viewBox="0 0 432 306" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
             <defs><clipPath id="blanketShape"><path d="M 8 118 H 276 C 286 118 292 124 292 134 V 196 C 280 204 268 198 256 204 C 240 212 226 200 208 206 C 190 212 176 200 158 206 C 140 212 124 202 106 207 C 88 212 72 202 54 208 C 36 214 20 208 0 214 V 128 C 0 122 4 118 8 118 Z"/></clipPath></defs>
             <path d="M 16 230 H 40 L 36 294 H 22 Z" fill="#4a240c"/>
@@ -663,7 +668,7 @@
           <div style="position: absolute; left: 11.4cqw; top: 4%; font-family: var(--font-display); color: #ffe1d0; font-size: 1.9cqw; animation: zrise 3.4s ease-out 2.3s infinite">z</div>
         </div>
 
-        <div role="button" tabindex="0" data-spot="bug" aria-label="Bug" class="spot-bug" style="position: absolute; right: 1.5%; bottom: 3.2%; width: 3.4cqw; height: 3.4cqw; cursor: pointer; z-index: 8">
+        <div role="button" tabindex="0" data-spot="bug" aria-describedby="hint-bug" aria-label="Bug" class="spot-bug" style="position: absolute; right: 1.5%; bottom: 3.2%; width: 3.4cqw; height: 3.4cqw; cursor: pointer; z-index: 8">
           <svg viewBox="0 0 64 64" style="width: 100%; height: 100%; overflow: visible">
             <ellipse cx="32" cy="36" rx="11" ry="15" fill="#2e2b25"/>
             <ellipse cx="32" cy="34" rx="9" ry="13" fill="#3d472b"/>
@@ -686,8 +691,8 @@
 
         <div style="position: absolute; left: 50%; top: 13.5%; width: 44cqw; transform: translateX(-50%); text-align: center; z-index: 8; pointer-events: none">
           <div style="font-size: max(11px, 1.25cqw); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #f6a06b">Senior Frontend Engineer</div>
-          <h1 style="font-family: var(--font-display); font-weight: 400; font-size: 7.6cqw; line-height: .94; letter-spacing: -.02em; color: #f9f4ed; text-shadow: 0 .34cqw 0 rgba(46,26,13,.55); margin: 1cqw 0 0">Ana<br>Falcão</h1>
-          <p style="max-width: 22cqw; margin: 1.2cqw auto 0; font-size: max(13px, 1.36cqw); line-height: 1.42; color: rgba(249,244,237,.72); text-wrap: pretty">Building web &amp; mobile experiences that are clear, fast, and human. Senior engineer with 7+ years focusing on ecommerce.</p>
+          <h1 style="font-family: var(--font-display); font-weight: 400; font-size: 7.6cqw; line-height: .94; letter-spacing: -.02em; color: #f9f4ed; text-shadow: 0 .34cqw 0 rgba(46,26,13,.55); margin: 1cqw 0 0">Ana <br>Falcão</h1>
+          <p style="max-width: 22cqw; margin: 1.2cqw auto 0; font-size: max(13px, 1.36cqw); line-height: 1.42; color: rgba(249,244,237,.72); text-wrap: pretty">Building web &amp; mobile experiences that are clear, fast, and human. Senior engineer with 7+ years focusing on e-commerce.</p>
         </div>
 
         <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 19; pointer-events: none; overflow: visible">
@@ -702,212 +707,216 @@
           <g class="hint-line" data-for="bug"><path d="M 1408 772 Q 1458 828 1536 848" fill="none" stroke="#ffe1d0" stroke-width="3.4" stroke-linecap="round" opacity=".85"></path><circle cx="1536" cy="848" r="6" fill="#ffe1d0"></circle></g>
         </svg>
 
-        <div class="hint" data-for="window" style="position: absolute; left: 21.5%; top: 12%; width: 15cqw; z-index: 20; text-align: left; font-family: var(--font-display); font-size: max(13px, 1.45cqw); line-height: 1.3; color: #ffe1d0; transform: rotate(1.5deg)">I work better with a view.</div>
-        <div class="hint" data-for="computer" style="position: absolute; left: 7.5%; top: 64.6%; width: 17cqw; z-index: 20; text-align: left; font-family: var(--font-display); font-size: max(13px, 1.6cqw); line-height: 1.3; color: #ffe1d0; transform: rotate(-2deg)">I love building web applications.</div>
-        <div class="hint" data-for="mug" style="position: absolute; left: 22%; top: 42%; width: 14cqw; z-index: 20; text-align: left; font-family: var(--font-display); font-size: max(13px, 1.5cqw); line-height: 1.3; color: #ffe1d0; transform: rotate(2deg)">Third coffee. Load-bearing.</div>
-        <div class="hint" data-for="books" style="position: absolute; left: 30%; top: 85%; width: 20cqw; z-index: 20; text-align: left; font-family: var(--font-display); font-size: max(13px, 1.5cqw); line-height: 1.3; color: #ffe1d0; transform: rotate(-1.5deg)">I have a masters degree in Informatics Engineering.</div>
-        <div class="hint" data-for="plant" style="position: absolute; left: 50%; top: 85%; width: 15cqw; z-index: 20; text-align: left; font-family: var(--font-display); font-size: max(13px, 1.45cqw); line-height: 1.3; color: #ffe1d0; transform: rotate(2deg)">Resilient by design.</div>
-        <div class="hint" data-for="phone" style="position: absolute; left: 63.5%; top: 34%; width: 13cqw; z-index: 20; text-align: right; font-family: var(--font-display); font-size: max(13px, 1.45cqw); line-height: 1.3; color: #ffe1d0; transform: rotate(-2deg)">I love building mobile apps.</div>
-        <div class="hint" data-for="painting" style="position: absolute; left: 55.5%; top: 21%; width: 14cqw; z-index: 20; text-align: right; font-family: var(--font-display); font-size: max(13px, 1.55cqw); line-height: 1.3; color: #ffe1d0; transform: rotate(-1.5deg)">I am from<br>Coimbra,<br>Portugal</div>
-        <div class="hint" data-for="dog" style="position: absolute; left: 79%; top: 41%; width: 18cqw; z-index: 20; text-align: left; font-family: var(--font-display); font-size: max(13px, 1.5cqw); line-height: 1.3; color: #ffe1d0; transform: rotate(1.5deg)">Mocha, the pawgrammer</div>
-        <div class="hint" data-for="bug" style="position: absolute; right: 10%; bottom: 15%; width: 15cqw; z-index: 20; text-align: right; font-family: var(--font-display); font-size: max(13px, 1.45cqw); line-height: 1.3; color: #ffe1d0; transform: rotate(2deg)">Ugh, I hate bugs.</div>
+        <div class="hint" id="hint-window" data-for="window" aria-hidden="true" style="left: 21.5%; top: 12%; width: 15cqw; font-size: max(13px, 1.45cqw); transform: rotate(1.5deg)">I work better with a view.</div>
+        <div class="hint" id="hint-computer" data-for="computer" aria-hidden="true" style="left: 7.5%; top: 64.6%; width: 17cqw; font-size: max(13px, 1.6cqw); transform: rotate(-2deg)">I love building web applications.</div>
+        <div class="hint" id="hint-mug" data-for="mug" aria-hidden="true" style="left: 22%; top: 42%; width: 14cqw; font-size: max(13px, 1.5cqw); transform: rotate(2deg)">Third coffee. Load-bearing.</div>
+        <div class="hint" id="hint-books" data-for="books" aria-hidden="true" style="left: 30%; top: 85%; width: 20cqw; font-size: max(13px, 1.5cqw); transform: rotate(-1.5deg)">I have a master’s degree in Informatics Engineering.</div>
+        <div class="hint" id="hint-plant" data-for="plant" aria-hidden="true" style="left: 50%; top: 85%; width: 15cqw; font-size: max(13px, 1.45cqw); transform: rotate(2deg)">Resilient by design.</div>
+        <div class="hint" id="hint-phone" data-for="phone" aria-hidden="true" style="left: 63.5%; top: 34%; width: 13cqw; text-align: right; font-size: max(13px, 1.45cqw); transform: rotate(-2deg)">I love building mobile apps.</div>
+        <div class="hint" id="hint-painting" data-for="painting" aria-hidden="true" style="left: 55.5%; top: 21%; width: 14cqw; text-align: right; font-size: max(13px, 1.55cqw); transform: rotate(-1.5deg)">I am from<br>Coimbra,<br>Portugal</div>
+        <div class="hint" id="hint-dog" data-for="dog" aria-hidden="true" style="left: 79%; top: 41%; width: 18cqw; font-size: max(13px, 1.5cqw); transform: rotate(1.5deg)">Mocha, the pawgrammer</div>
+        <div class="hint" id="hint-bug" data-for="bug" aria-hidden="true" style="right: 10%; bottom: 15%; width: 15cqw; text-align: right; font-size: max(13px, 1.45cqw); transform: rotate(2deg)">Ugh, I hate bugs.</div>
 
-        <div class="room-cue room-cue-hover">The objects are interactive. Hover around.</div>
-        <div class="room-cue room-cue-tap">The objects are interactive. Tap around.</div>
+        <div class="room-cue">The objects are interactive. Hover around.</div>
       </div>
+    </div>
+
+    <div class="room-swipe" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+      <span>Swipe to look around</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
     </div>
   </div>
 
   <section id="about" class="section">
-    <div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 6vw, 80px); align-items: flex-start">
-      <div style="flex: 1 1 380px; min-width: 0">
+    <div class="about-intro">
+      <div class="about-intro-head">
         <div class="kicker">About</div>
-        <h2 style="font-size: clamp(38px, 5vw, 58px); line-height: 1.04; letter-spacing: -.015em; margin: 16px 0 0">Frontend that<br>feels <span style="color: var(--color-accent)">right.</span></h2>
+        <h2 class="section-title">Frontend that <br>feels <span class="accent">right.</span></h2>
       </div>
-      <div style="flex: 1 1 440px; min-width: 0; padding-top: 6px">
+      <div class="about-intro-body">
         <p class="body-copy">I'm a Senior Software Engineer specialising in frontend development, building cross-platform applications that feel great on every device.</p>
-        <p class="body-copy" style="margin-top: 22px">I believe in clear communication, strong documentation, and building things that last. Currently at Tillster, working on e-commerce applications for global clients.</p>
+        <p class="body-copy">I believe in clear communication, strong documentation, and building things that last. Currently at Tillster, working on e-commerce applications for global clients.</p>
       </div>
     </div>
 
-    <div style="display: flex; flex-wrap: wrap; gap: clamp(30px, 3vw, 44px) clamp(34px, 5vw, 72px); margin-top: clamp(48px, 7vw, 78px); padding: clamp(26px, 3.4vw, 38px); border: 1px solid var(--color-divider); border-radius: var(--radius-lg); background: var(--color-neutral-100)">
-      <div style="flex: 1 1 340px; min-width: 0; display: grid; gap: 22px; align-content: start">
-        <div style="font-size: 15px; font-weight: 700">Core</div>
-        <div style="display: flex; flex-wrap: wrap; gap: clamp(16px, 2.4vw, 30px)">
-          <div style="display: grid; justify-items: center; gap: 10px">
-            <svg width="48" height="48" viewBox="-10.5 -9.45 21 18.9" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: rgb(8, 126, 164)" aria-hidden="true"><circle cx="0" cy="0" r="2" fill="currentColor"></circle><g stroke="currentColor" stroke-width="1" fill="none"><ellipse rx="10" ry="4.5"></ellipse><ellipse rx="10" ry="4.5" transform="rotate(60)"></ellipse><ellipse rx="10" ry="4.5" transform="rotate(120)"></ellipse></g></svg>
-            <span style="font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 70%, transparent); white-space: nowrap">React</span>
-          </div>
-          <div style="display: grid; justify-items: center; gap: 10px">
-            <svg width="48" height="48" viewBox="-10.5 -9.45 21 18.9" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: rgb(8, 126, 164)" aria-hidden="true"><circle cx="0" cy="0" r="2" fill="currentColor"></circle><g stroke="currentColor" stroke-width="1" fill="none"><ellipse rx="10" ry="4.5"></ellipse><ellipse rx="10" ry="4.5" transform="rotate(60)"></ellipse><ellipse rx="10" ry="4.5" transform="rotate(120)"></ellipse></g></svg>
-            <span style="font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 70%, transparent); white-space: nowrap">React Native</span>
-          </div>
-          <div style="display: grid; justify-items: center; gap: 10px">
+    <div class="skills">
+      <div class="skills-group skills-group-core">
+        <h3 class="skills-title">Core</h3>
+        <ul class="skill-list" role="list">
+          <li class="skill">
+            <svg class="react-mark" width="48" height="48" viewBox="-10.5 -9.45 21 18.9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="0" cy="0" r="2" fill="currentColor"></circle><g stroke="currentColor" stroke-width="1" fill="none"><ellipse rx="10" ry="4.5"></ellipse><ellipse rx="10" ry="4.5" transform="rotate(60)"></ellipse><ellipse rx="10" ry="4.5" transform="rotate(120)"></ellipse></g></svg>
+            <span class="skill-label">React</span>
+          </li>
+          <li class="skill">
+            <svg class="react-mark" width="48" height="48" viewBox="-10.5 -9.45 21 18.9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="0" cy="0" r="2" fill="currentColor"></circle><g stroke="currentColor" stroke-width="1" fill="none"><ellipse rx="10" ry="4.5"></ellipse><ellipse rx="10" ry="4.5" transform="rotate(60)"></ellipse><ellipse rx="10" ry="4.5" transform="rotate(120)"></ellipse></g></svg>
+            <span class="skill-label">React Native</span>
+          </li>
+          <li class="skill">
             <div class="skill-icon skill-icon-fill" aria-hidden="true">
               <svg fill="none" viewBox="0 0 27 26" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="m.98608 0h24.32332c.5446 0 .9861.436522.9861.975v24.05c0 .5385-.4415.975-.9861.975h-24.32332c-.544597 0-.98608-.4365-.98608-.975v-24.05c0-.538478.441483-.975.98608-.975zm13.63142 13.8324v-2.1324h-9.35841v2.1324h3.34111v9.4946h2.6598v-9.4946zm1.0604 9.2439c.4289.2162.9362.3784 1.5218.4865.5857.1081 1.2029.1622 1.8518.1622.6324 0 1.2331-.0595 1.8023-.1784.5691-.1189 1.0681-.3149 1.497-.5879s.7685-.6297 1.0187-1.0703.3753-.9852.3753-1.6339c0-.4703-.0715-.8824-.2145-1.2365-.1429-.3541-.3491-.669-.6186-.9447-.2694-.2757-.5925-.523-.9692-.7419s-.8014-.4257-1.2743-.6203c-.3465-.1406-.6572-.2771-.9321-.4095-.275-.1324-.5087-.2676-.7011-.4054-.1925-.1379-.3409-.2838-.4454-.4379-.1045-.154-.1567-.3284-.1567-.523 0-.1784.0467-.3392.1402-.4824.0935-.1433.2254-.2663.3959-.369s.3794-.1824.6269-.2392c.2474-.0567.5224-.0851.8248-.0851.22 0 .4523.0162.697.0486.2447.0325.4908.0825.7382.15.2475.0676.4881.1527.7218.2555.2337.1027.4495.2216.6475.3567v-2.4244c-.4015-.1514-.84-.2636-1.3157-.3365-.4756-.073-1.0214-.1095-1.6373-.1095-.6268 0-1.2207.0662-1.7816.1987-.5609.1324-1.0544.3392-1.4806.6203s-.763.6392-1.0104 1.0743c-.2475.4352-.3712.9555-.3712 1.5609 0 .7731.2268 1.4326.6805 1.9785.4537.546 1.1424 1.0082 2.0662 1.3866.363.146.7011.2892 1.0146.4298.3134.1405.5842.2865.8124.4378.2282.1514.4083.3162.5403.4946s.198.3811.198.6082c0 .1676-.0413.323-.1238.4662-.0825.1433-.2076.2676-.3753.373s-.3766.1879-.6268.2473c-.2502.0595-.5431.0892-.8785.0892-.5719 0-1.1383-.0986-1.6992-.2959-.5608-.1973-1.0805-.4933-1.5589-.8879z" fill="#3178c6" fill-rule="evenodd"></path></svg>
             </div>
-            <span style="font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 70%, transparent); white-space: nowrap">TypeScript</span>
-          </div>
-          <div style="display: grid; justify-items: center; gap: 10px">
+            <span class="skill-label">TypeScript</span>
+          </li>
+          <li class="skill">
             <div class="skill-icon skill-icon-fill" aria-hidden="true">
-              <img src="images/js.jpg" alt="JavaScript" width="48" height="48">
+              <svg viewBox="0 0 630 630" xmlns="http://www.w3.org/2000/svg"><rect width="630" height="630" fill="#f7df1e"></rect><path d="m423.2 492.19c12.69 20.72 29.2 35.95 58.4 35.95 24.53 0 40.2-12.26 40.2-29.2 0-20.3-16.1-27.49-43.1-39.3l-14.8-6.35c-42.72-18.2-71.1-41-71.1-89.2 0-44.4 33.83-78.2 86.7-78.2 37.64 0 64.7 13.1 84.2 47.4l-46.1 29.6c-10.15-18.2-21.1-25.37-38.1-25.37-17.34 0-28.33 11-28.33 25.37 0 17.76 11 24.95 36.4 35.95l14.8 6.34c50.3 21.57 78.7 43.56 78.7 93 0 53.3-41.87 82.5-98.1 82.5-54.98 0-90.5-26.2-107.88-60.54zm-209.13 5.13c9.3 16.5 17.76 30.45 38.1 30.45 19.45 0 31.72-7.61 31.72-37.2v-201.3h59.2v202.1c0 61.3-35.94 89.2-88.4 89.2-47.4 0-74.85-24.53-88.81-54.075z" fill="#201e1d"></path></svg>
             </div>
-            <span style="font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 70%, transparent); white-space: nowrap">JavaScript</span>
-          </div>
-        </div>
+            <span class="skill-label">JavaScript</span>
+          </li>
+        </ul>
       </div>
-      <div style="flex: 0 1 220px; min-width: 0; display: grid; gap: 20px; align-content: start">
-        <div style="font-size: 15px; font-weight: 700">Also worked with</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15.5px; color: color-mix(in srgb, var(--color-text) 74%, transparent)">
-          <span>VUE</span>
-          <span>Next</span>
-          <span>AngularJS</span>
-          <span>Xcode</span>
-          <span>Android Studio</span>
-          <span>Tailwind</span>
-          <span>Python</span>
-        </div>
+      <div class="skills-group skills-group-also">
+        <h3 class="skills-title">Also worked with</h3>
+        <ul class="also-list" role="list">
+          <li>Vue</li>
+          <li>Next.js</li>
+          <li>AngularJS</li>
+          <li>Xcode</li>
+          <li>Android Studio</li>
+          <li>Tailwind</li>
+          <li>Python</li>
+        </ul>
       </div>
-      <div style="flex: 1 1 260px; min-width: 0; display: grid; gap: 20px; align-content: start">
-        <div style="font-size: 15px; font-weight: 700">Focus areas</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 9px">
-          <span class="tag tag-outline">E-commerce</span>
-          <span class="tag tag-outline">Component design</span>
-          <span class="tag tag-outline">User experience</span>
-          <span class="tag tag-outline">Performance</span>
-          <span class="tag tag-outline">Accessibility</span>
-        </div>
+      <div class="skills-group skills-group-focus">
+        <h3 class="skills-title">Focus areas</h3>
+        <ul class="tag-list" role="list">
+          <li class="tag tag-outline">E-commerce</li>
+          <li class="tag tag-outline">Component design</li>
+          <li class="tag tag-outline">User experience</li>
+          <li class="tag tag-outline">Performance</li>
+          <li class="tag tag-outline">Accessibility</li>
+        </ul>
       </div>
     </div>
   </section>
 
   <section id="experience" class="section section-experience">
     <div class="kicker">Experience</div>
-    <h2 style="font-size: clamp(38px, 5vw, 58px); line-height: 1.04; letter-spacing: -.015em; margin: 16px 0 0">Where I’ve<br><span style="color: var(--color-accent)">done the work</span></h2>
-    <div style="margin-top: 58px; padding-left: 34px; border-left: 1px solid var(--color-divider)">
-      <div style="position: relative; display: flex; flex-wrap: wrap; gap: 40px; padding: 4px 0 46px">
-        <span style="position: absolute; left: -40px; top: 10px; width: 11px; height: 11px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 5px var(--color-bg)"></span>
-        <div style="flex: 0 1 200px; min-width: 0">
-          <div style="font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent-700)">Jul 2020 - Present</div>
-          <div style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 25px; line-height: 1.15; margin-top: 10px">Tillster</div>
-          <div style="margin-top: 6px; font-size: 14.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Remote, Portugal</div>
+    <h2 class="section-title">Where I’ve <br><span class="accent">done the work</span></h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-date">Jul 2020 - Present</div>
+          <h3 class="timeline-org">Tillster</h3>
+          <div class="timeline-place">Remote, Portugal</div>
         </div>
-        <div style="flex: 1 1 380px; min-width: 0">
-          <div style="font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 72%, transparent)">Senior Software Engineer - Frontend</div>
-          <div style="display: grid; gap: 12px; margin-top: 20px">
-            <div style="display: flex; gap: 12px; font-size: 16.5px; line-height: 1.5"><span style="color: var(--color-accent)">-</span><span style="text-wrap: pretty">Developed &amp; maintained web and mobile e-commerce apps for multiple global clients</span></div>
-            <div style="display: flex; gap: 12px; font-size: 16.5px; line-height: 1.5"><span style="color: var(--color-accent)">-</span><span style="text-wrap: pretty">Improved the framework through refactoring, documentation and unit tests</span></div>
-            <div style="display: flex; gap: 12px; font-size: 16.5px; line-height: 1.5"><span style="color: var(--color-accent)">-</span><span style="text-wrap: pretty">Onboarded and trained engineers on processes and technologies</span></div>
-            <div style="display: flex; gap: 12px; font-size: 16.5px; line-height: 1.5"><span style="color: var(--color-accent)">-</span><span style="text-wrap: pretty">Bridged communication between technical teams and stakeholders</span></div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px">
-            <span class="tag tag-outline">React</span>
-            <span class="tag tag-outline">React Native</span>
-            <span class="tag tag-outline">Redux</span>
-            <span class="tag tag-outline">AngularJS</span>
-            <span class="tag tag-outline">TypeScript</span>
-            <span class="tag tag-outline">Cordova</span>
-          </div>
-        </div>
-      </div>
-      <div style="position: relative; display: flex; flex-wrap: wrap; gap: 40px; padding: 46px 0">
-        <span style="position: absolute; left: -40px; top: 52px; width: 11px; height: 11px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 5px var(--color-bg)"></span>
-        <div style="flex: 0 1 200px; min-width: 0">
-          <div style="font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent-700)">Jan 2019 - Jul 2020</div>
-          <div style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 25px; line-height: 1.15; margin-top: 10px">Ubiwhere</div>
-        </div>
-        <div style="flex: 1 1 380px; min-width: 0">
-          <div style="font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 72%, transparent)">Software Developer</div>
-          <div style="display: grid; gap: 12px; margin-top: 20px">
-            <div style="display: flex; gap: 12px; font-size: 16.5px; line-height: 1.5"><span style="color: var(--color-accent)">-</span><span style="text-wrap: pretty">Built iOS and Android IoT and fleet management apps using cross-platform tech</span></div>
-            <div style="display: flex; gap: 12px; font-size: 16.5px; line-height: 1.5"><span style="color: var(--color-accent)">-</span><span style="text-wrap: pretty">Participated in product and interface design decisions</span></div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px">
-            <span class="tag tag-outline">React Native</span>
-            <span class="tag tag-outline">InVision</span>
-            <span class="tag tag-outline">Jira</span>
-          </div>
+        <div class="timeline-body">
+          <div class="timeline-role">Senior Software Engineer - Frontend</div>
+          <ul class="timeline-points" role="list">
+            <li>Developed &amp; maintained web and mobile e-commerce apps for multiple global clients</li>
+            <li>Improved the framework through refactoring, documentation and unit tests</li>
+            <li>Onboarded and trained engineers on processes and technologies</li>
+            <li>Bridged communication between technical teams and stakeholders</li>
+          </ul>
+          <ul class="tag-list timeline-tags" role="list">
+            <li class="tag tag-outline">React</li>
+            <li class="tag tag-outline">React Native</li>
+            <li class="tag tag-outline">Redux</li>
+            <li class="tag tag-outline">AngularJS</li>
+            <li class="tag tag-outline">TypeScript</li>
+            <li class="tag tag-outline">Cordova</li>
+          </ul>
         </div>
       </div>
-      <div style="position: relative; display: flex; flex-wrap: wrap; gap: 40px; padding: 46px 0">
-        <span style="position: absolute; left: -40px; top: 52px; width: 11px; height: 11px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 5px var(--color-bg)"></span>
-        <div style="flex: 0 1 200px; min-width: 0">
-          <div style="font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent-700)">2019</div>
-          <div style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 25px; line-height: 1.15; margin-top: 10px">University of Coimbra</div>
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-date">Jan 2019 - Jul 2020</div>
+          <h3 class="timeline-org">Ubiwhere</h3>
         </div>
-        <div style="flex: 1 1 380px; min-width: 0">
-          <div style="font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 72%, transparent)">Master in Informatics Engineering</div>
-          <div style="display: grid; gap: 12px; margin-top: 20px">
-            <div style="display: flex; gap: 12px; font-size: 16.5px; line-height: 1.5"><span style="color: var(--color-accent)">-</span><span style="text-wrap: pretty">Specialisation in Software Engineering - A (ECTS scale)</span></div>
-          </div>
+        <div class="timeline-body">
+          <div class="timeline-role">Software Developer</div>
+          <ul class="timeline-points" role="list">
+            <li>Built iOS and Android IoT and fleet management apps using cross-platform tech</li>
+            <li>Participated in product and interface design decisions</li>
+          </ul>
+          <ul class="tag-list timeline-tags" role="list">
+            <li class="tag tag-outline">React Native</li>
+            <li class="tag tag-outline">InVision</li>
+            <li class="tag tag-outline">Jira</li>
+          </ul>
         </div>
       </div>
-      <div style="position: relative; display: flex; flex-wrap: wrap; gap: 40px; padding: 46px 0">
-        <span style="position: absolute; left: -40px; top: 52px; width: 11px; height: 11px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 5px var(--color-bg)"></span>
-        <div style="flex: 0 1 200px; min-width: 0">
-          <div style="font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent-700)">2016 - 2018</div>
-          <div style="font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 25px; line-height: 1.15; margin-top: 10px">Summer Internships</div>
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-date">2016 - 2018</div>
+          <h3 class="timeline-org">Summer Internships</h3>
         </div>
-        <div style="flex: 1 1 380px; min-width: 0">
-          <div style="font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 72%, transparent)">Summer Intern - Accenture, Ubiwhere &amp; iClio</div>
-          <div style="display: grid; gap: 12px; margin-top: 20px">
-            <div style="display: flex; gap: 12px; font-size: 16.5px; line-height: 1.5"><span style="color: var(--color-accent)">-</span><span style="text-wrap: pretty">Worked on real-world projects across web and mobile, in the area of IoT, entertainment and fleet management.</span></div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px">
-            <span class="tag tag-outline">Python</span>
-            <span class="tag tag-outline">Angular 2+</span>
-            <span class="tag tag-outline">HTML5</span>
-            <span class="tag tag-outline">CSS3</span>
-            <span class="tag tag-outline">Java</span>
-            <span class="tag tag-outline">Android Studio</span>
-          </div>
+        <div class="timeline-body">
+          <div class="timeline-role">Summer Intern - Accenture, Ubiwhere &amp; iClio</div>
+          <ul class="timeline-points" role="list">
+            <li>Worked on real-world projects across web and mobile, in the area of IoT, entertainment and fleet management.</li>
+          </ul>
+          <ul class="tag-list timeline-tags" role="list">
+            <li class="tag tag-outline">Python</li>
+            <li class="tag tag-outline">Angular 2+</li>
+            <li class="tag tag-outline">HTML5</li>
+            <li class="tag tag-outline">CSS3</li>
+            <li class="tag tag-outline">Java</li>
+            <li class="tag tag-outline">Android Studio</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="kicker timeline-heading">Education</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-date">2019</div>
+          <h3 class="timeline-org">University of Coimbra</h3>
+        </div>
+        <div class="timeline-body">
+          <div class="timeline-role">Master’s in Informatics Engineering</div>
+          <ul class="timeline-points" role="list">
+            <li>Specialisation in Software Engineering - A (ECTS scale)</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="contact" style="position: relative; container-type: inline-size; overflow: hidden; padding: clamp(60px, 10vw, 110px) 0 0">
-    <div style="margin: 0 auto">
-      <div style="position: relative; display: flex; align-items: flex-end; justify-content: center; min-height: max(380px, 36cqw)">
-        <img class="contact-plant contact-plant-left" src="images/left.png" alt="" width="891" height="1326" loading="lazy" decoding="async" aria-hidden="true">
-        <img class="contact-plant contact-plant-right" src="images/right.png" alt="" width="1029" height="1247" loading="lazy" decoding="async" aria-hidden="true">
+  <section id="contact" class="contact">
+    <div class="contact-stage">
+      <img class="contact-plant contact-plant-left" src="images/left.webp" alt="" width="891" height="1326" loading="lazy" decoding="async" aria-hidden="true">
+      <img class="contact-plant contact-plant-right" src="images/right.webp" alt="" width="1029" height="1247" loading="lazy" decoding="async" aria-hidden="true">
 
-        <div style="position: relative; z-index: 1; flex: 1 1 360px; min-width: 0; max-width: 620px; margin: 0 auto; padding: 0 clamp(0px, 1vw, 12px) clamp(36px, 6cqw, 96px); text-align: center">
-          <div class="kicker">Contact</div>
-          <h2 style="font-size: clamp(40px, 5.4vw, 62px); line-height: 1.02; letter-spacing: -.015em; margin: 14px 0 0">Let’s <span style="color: var(--color-accent)">connect.</span></h2>
-          <p style="max-width: 44ch; margin: 20px auto 0; font-size: 17px; line-height: 1.55; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-wrap: pretty">I’m always open to new opportunities, interesting projects and great conversations. Feel free to reach out!</p>
+      <div class="contact-body">
+        <div class="kicker">Contact</div>
+        <h2 class="section-title section-title-lg">Let’s <span class="accent">connect.</span></h2>
+        <p class="contact-lede">I’m always open to new opportunities, interesting projects and great conversations. Feel free to reach out!</p>
 
-          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px">
-            <a class="btn btn-primary contact-btn" href="/cdn-cgi/l/email-protection#fa9b949b99949c9b96999b95ba9d979b9396d4999597">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="3"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-              <span class="contact-btn-title">Email me</span>
-            </a>
-            <a class="btn btn-secondary contact-btn" href="https://linkedin.com/in/anacnfalcao" target="_blank" rel="noopener noreferrer">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-              <span class="contact-btn-title">LinkedIn</span>
-            </a>
-            <a class="btn btn-secondary contact-btn" href="https://github.com/anacnfalcao" target="_blank" rel="noopener noreferrer">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-              <span class="contact-btn-title">GitHub</span>
-            </a>
-          </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary contact-btn" href="#contact" data-email="fa9b949b99949c9b96999b95ba9d979b9396d4999597">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="3"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            <span class="contact-btn-title">Email me</span>
+          </a>
+          <a class="btn btn-secondary contact-btn" href="https://linkedin.com/in/anacnfalcao" target="_blank" rel="noopener noreferrer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            <span class="contact-btn-title">LinkedIn</span>
+          </a>
+          <a class="btn btn-secondary contact-btn" href="https://github.com/anacnfalcao" target="_blank" rel="noopener noreferrer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+            <span class="contact-btn-title">GitHub</span>
+          </a>
         </div>
       </div>
-
-      <footer class="site-footer">
-        <div class="footer-inner">
-          <div class="footer-rule"></div>
-          <div class="footer-row">
-            <div class="footer-note">
-              <img src="images/plant.png" alt="" width="203" height="269" loading="lazy" decoding="async" aria-hidden="true">
-              <span>Building web &amp; mobile experiences that matter.</span>
-            </div>
-            <span>Ana Falcão - 2026</span>
-          </div>
-        </div>
-      </footer>
     </div>
   </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-rule"></div>
+      <div class="footer-row">
+        <div class="footer-note">
+          <img src="images/plant.webp" alt="" width="203" height="269" loading="lazy" decoding="async" aria-hidden="true">
+          <span>Building web &amp; mobile experiences that matter.</span>
+        </div>
+        <span>Ana Falcão - 2026</span>
+      </div>
+    </div>
+  </footer>
 </div>
 
 <script src="script.js" defer></script>
